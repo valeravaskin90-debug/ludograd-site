@@ -1,0 +1,621 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+@keyframes cardFlyIn {
+  0% {
+    opacity: 0;
+    transform: var(--fly-from);
+    filter: blur(8px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.04) rotate(0deg);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+.player-card-fly {
+  opacity: 0;
+  animation: cardFlyIn 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card-fly {
+    opacity: 1;
+    animation: none;
+  }
+}@keyframes cardFlyIn {
+  0% {
+    opacity: 0;
+    transform: var(--fly-from);
+    filter: blur(8px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.04) rotate(0deg);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes cardFloat {
+  0% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+}
+
+.player-card-fly {
+  opacity: 0;
+  animation: cardFlyIn 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.player-card-loop {
+  animation: cardFloat 4s ease-in-out infinite;
+  animation-delay: var(--float-delay);
+}
+
+.player-card-loop:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card-fly,
+  .player-card-loop {
+    opacity: 1;
+    animation: none;
+  }
+}@keyframes cardFlyIn {
+  0% {
+    opacity: 0;
+    transform: var(--fly-from);
+    filter: blur(8px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.04) rotate(0deg);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes cardFloat {
+  0% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+}
+
+.player-card-fly {
+  opacity: 0;
+  animation: cardFlyIn 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.player-card-loop {
+  animation: cardFloat 4s ease-in-out infinite;
+  animation-delay: var(--float-delay);
+}
+
+.player-card-loop:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card-fly,
+  .player-card-loop {
+    opacity: 1;
+    animation: none;
+  }
+}@keyframes orbitAround {
+  from {
+    transform: rotate(var(--angle)) translateX(var(--orbit-radius));
+  }
+
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--orbit-radius));
+  }
+}
+
+@keyframes keepCardStraight {
+  from {
+    transform: rotate(calc(-1 * var(--angle))) translate(-50%, -50%) scale(var(--card-scale));
+  }
+
+  to {
+    transform: rotate(calc(-360deg - var(--angle))) translate(-50%, -50%) scale(var(--card-scale));
+  }
+}
+
+.cards-orbit {
+  position: relative;
+  margin: 0 auto;
+  width: min(1500px, 100%);
+  height: 820px;
+}
+
+.orbit-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  height: 240px;
+  width: 240px;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.2), rgba(0, 0, 0, 0.95));
+  box-shadow: 0 0 80px rgba(220, 38, 38, 0.25);
+  text-align: center;
+}
+
+.orbit-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 250px;
+  transform-origin: 0 0;
+  --orbit-radius: 430px;
+  --orbit-time: 24s;
+  --card-scale: 0.78;
+  animation: orbitAround var(--orbit-time) linear infinite;
+}
+
+.orbit-card-inner {
+  transform-origin: center;
+  animation: keepCardStraight var(--orbit-time) linear infinite;
+}
+
+.cards-orbit:hover .orbit-card,
+.cards-orbit:hover .orbit-card-inner {
+  animation-play-state: paused;
+}
+
+@media (max-width: 1280px) {
+  .cards-orbit {
+    height: 760px;
+  }
+
+  .orbit-card {
+    --orbit-radius: 340px;
+    --card-scale: 0.68;
+  }
+}
+
+@media (max-width: 900px) {
+  .cards-orbit {
+    display: grid;
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .orbit-center {
+    position: static;
+    margin: 0 auto 20px;
+    transform: none;
+  }
+
+  .orbit-card {
+    position: static;
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+
+  .orbit-card-inner {
+    animation: none;
+    transform: none;
+  }
+}@keyframes ludogradOrbit {
+  from {
+    transform: rotate(var(--angle)) translateX(420px) rotate(calc(-1 * var(--angle)));
+  }
+
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translateX(420px)
+      rotate(calc(-1 * (var(--angle) + 360deg)));
+  }
+}
+
+.ludograd-orbit {
+  position: relative;
+  width: 100%;
+  height: 850px;
+  margin: 0 auto;
+}
+
+.ludograd-orbit-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  width: 230px;
+  height: 230px;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.25), black 70%);
+  box-shadow: 0 0 90px rgba(220, 38, 38, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.ludograd-orbit-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 250px;
+  animation: ludogradOrbit 28s linear infinite;
+}
+
+.ludograd-orbit-card > * {
+  transform: translate(-50%, -50%) scale(0.72);
+}
+
+.ludograd-orbit:hover .ludograd-orbit-card {
+  animation-play-state: paused;
+}
+
+@media (max-width: 1000px) {
+  .ludograd-orbit {
+    height: auto;
+    display: grid;
+    gap: 28px;
+  }
+
+  .ludograd-orbit-center,
+  .ludograd-orbit-card {
+    position: static;
+    transform: none;
+    animation: none;
+    width: 100%;
+  }
+
+  .ludograd-orbit-card > * {
+    transform: none;
+  }
+}@keyframes ludogradOrbit {
+  from {
+    transform: rotate(var(--angle)) translateX(320px)
+      rotate(calc(-1 * var(--angle)));
+  }
+
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translateX(320px)
+      rotate(calc(-1 * (var(--angle) + 360deg)));
+  }
+}
+
+.ludograd-orbit {
+  position: relative;
+  width: 100%;
+  height: 780px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.ludograd-orbit-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  width: 210px;
+  height: 210px;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.25), black 70%);
+  box-shadow: 0 0 90px rgba(220, 38, 38, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.ludograd-orbit-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 250px;
+  animation: ludogradOrbit 30s linear infinite;
+}
+
+.ludograd-orbit-card > * {
+  transform: translate(-50%, -50%) scale(0.52
+);
+  transform-origin: center;
+}
+
+.ludograd-orbit:hover .ludograd-orbit-card {
+  animation-play-state: paused;
+}
+
+@media (max-width: 1000px) {
+  .ludograd-orbit {
+    height: auto;
+    display: grid;
+    gap: 28px;
+  }
+
+  .ludograd-orbit-center,
+  .ludograd-orbit-card {
+    position: static;
+    transform: none;
+    animation: none;
+    width: 100%;
+  }
+
+  .ludograd-orbit-card > * {
+    transform: none;
+  }
+}@keyframes ludogradOrbit {
+  from {
+    transform: rotate(var(--angle)) translateX(310px)
+      rotate(calc(-1 * var(--angle)));
+  }
+
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translateX(310px)
+      rotate(calc(-1 * (var(--angle) + 360deg)));
+  }
+}
+
+.ludograd-orbit {
+  position: relative;
+  width: 100%;
+  height: 880px;
+  margin: 50px auto 0;
+  overflow: visible;
+}
+
+.ludograd-orbit-center {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  width: 210px;
+  height: 210px;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.25), black 70%);
+  box-shadow: 0 0 90px rgba(220, 38, 38, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.ludograd-orbit-card {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  z-index: 2;
+  width: 360px;
+  animation: ludogradOrbit 32s linear infinite;
+}
+
+.ludograd-orbit-card > * {
+  transform: translate(-50%, -50%) scale(0.62);
+  transform-origin: center;
+}
+
+/* ВАЖНО: теперь весь круг НЕ стопается */
+.ludograd-orbit:hover .ludograd-orbit-card {
+  animation-play-state: running;
+}
+
+/* Стопается только карта, на которую навёл */
+.ludograd-orbit-card:hover {
+  z-index: 20;
+  animation-play-state: paused !important;
+}
+
+.ludograd-orbit-card:hover > * {
+  transform: translate(-50%, -50%) scale(0.68);
+}
+
+@media (max-width: 1000px) {
+  .ludograd-orbit {
+    height: auto;
+    display: grid;
+    gap: 28px;
+  }
+
+  .ludograd-orbit-center,
+  .ludograd-orbit-card {
+    position: static;
+    transform: none;
+    animation: none;
+    width: 100%;
+  }
+
+  .ludograd-orbit-card > * {
+    transform: none;
+  }
+
+  .ludograd-orbit-card:hover > * {
+    transform: none;
+  }
+}.site-background {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.18), transparent 30%),
+    radial-gradient(circle at 80% 40%, rgba(127, 29, 29, 0.18), transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(220, 38, 38, 0.1), transparent 30%),
+    #000;
+  overflow-x: hidden;
+}
+
+.site-background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.site-background::after {
+  content: "LUDOGARD";
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  font-size: clamp(70px, 15vw, 260px);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: rgba(220, 38, 38, 0.045);
+  pointer-events: none;
+  white-space: nowrap;
+}.site-background {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.22), transparent 32%),
+    radial-gradient(circle at 80% 35%, rgba(127, 29, 29, 0.25), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(220, 38, 38, 0.16), transparent 35%),
+    linear-gradient(135deg, #020202 0%, #120202 45%, #000000 100%);
+  overflow-x: hidden;
+}
+
+.site-background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.35;
+}
+
+.site-background::after {
+  content: "LUDOGARD";
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  font-size: clamp(70px, 15vw, 260px);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: rgba(220, 38, 38, 0.055);
+  pointer-events: none;
+  white-space: nowrap;
+}.site-background {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.2), transparent 32%),
+    radial-gradient(circle at 80% 35%, rgba(127, 29, 29, 0.22), transparent 36%),
+    radial-gradient(circle at 50% 90%, rgba(220, 38, 38, 0.13), transparent 36%),
+    linear-gradient(135deg, #020202 0%, #120202 45%, #000000 100%);
+  overflow-x: hidden;
+}
+
+.site-background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.25;
+}
+
+.site-background::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/ludograd-logo.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(680px, 70vw);
+  opacity: 0.08;
+  filter: drop-shadow(0 0 45px rgba(220, 38, 38, 0.35));
+}html {
+  scroll-behavior: smooth;
+}
